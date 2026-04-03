@@ -1,0 +1,26 @@
+# BIDSapp dependencies (JS/Expo-managed project)
+expo~=55.0.8
+expo-constants~=55.0.9
+expo-linking~=55.0.8
+expo-notifications~=55.0.13
+expo-router~=55.0.7
+expo-status-bar~=55.0.4
+firebase>=12.11.0
+nativewind>=4.2.3
+react=19.2.0
+react-dom=19.2.0
+react-native=0.83.2
+react-native-gesture-handler~=2.30.0
+react-native-reanimated=4.2.1
+react-native-safe-area-context~=5.6.2
+react-native-screens~=4.23.0
+react-native-web>=0.21.0
+zustand>=5.0.12
+
+# Dev dependencies
+@types/react~=19.2.2
+eslint>=10.1.0
+eslint-config-expo>=55.0.0
+prettier>=3.8.1
+tailwindcss>=4.2.2
+typescript~=5.9.2

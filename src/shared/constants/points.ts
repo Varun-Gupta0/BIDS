@@ -1,0 +1,7 @@
+export const POINT_RULES = {
+  LIKE_RECEIVED: 2,
+  POST_CREATED: 5,
+  DAILY_ACTIVITY: 10,
+  MAX_POSTS_PER_DAY: 5,
+  DAILY_POINTS_CAP: 200,
+} as const;

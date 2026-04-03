@@ -1,0 +1,74 @@
+﻿
+> bidsapp@1.0.0 web
+> expo start --web
+
+Starting project at D:\Projects\BIDSapp
+node.exe : Error [ERR_UNSU
+PPORTED_ESM_URL_SCHEME]: 
+Error loading Metro 
+config at: D:\Projects\BID
+Sapp\metro.config.cjs
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" "C:
+\Users\Admin\AppData\Roami
+ng\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (E  
+  rror [ERR_UNSU...etro   
+ .config.cjs:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+Only URLs with a scheme 
+in: file, data, and node 
+are supported by the 
+default ESM loader. On 
+Windows, absolute paths 
+must be valid file:// 
+URLs. Received protocol 
+'d:'
+Error: Only URLs with a 
+scheme in: file, data, 
+and node are supported by 
+the default ESM loader. 
+On Windows, absolute 
+paths must be valid 
+file:// URLs. Received 
+protocol 'd:'
+    at throwIfUnsupportedU
+RLScheme (node:internal/mo
+dules/esm/load:187:11)
+    at defaultLoad (node:i
+nternal/modules/esm/load:8
+2:3)
+    at ModuleLoader.load (
+node:internal/modules/esm/
+loader:815:12)
+    at ModuleLoader.loadAn
+dTranslate (node:internal/
+modules/esm/loader:594:31)
+    at ModuleLoader.#creat
+eModuleJob (node:internal/
+modules/esm/loader:624:36)
+    at ModuleLoader.#getJo
+bFromResolveResult (node:i
+nternal/modules/esm/loader
+:343:34)
+    at ModuleLoader.getMod
+uleJobForImport (node:inte
+rnal/modules/esm/loader:31
+1:41)
+    at 
+processTicksAndRejections 
+(node:internal/process/tas
+k_queues:105:5)
+    at onImport.tracePromi
+se.__proto__ (node:interna
+l/modules/esm/loader:664:2
+5)

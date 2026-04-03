@@ -1,0 +1,45 @@
+{
+  "name": "bidsapp",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web --config metro.config.js",
+    "typecheck": "tsc --noEmit",
+    "seed": "node ./scripts/seed.js",
+    "lint": "echo lint_skipped_use_typecheck"
+  },
+  "dependencies": {
+    "expo": "^55.0.9",
+    "expo-constants": "~55.0.9",
+    "expo-linking": "~55.0.8",
+    "expo-notifications": "~55.0.13",
+    "expo-router": "~55.0.7",
+    "expo-status-bar": "~55.0.4",
+    "firebase": "^12.11.0",
+    "firebase-admin": "^13.7.0",
+    "nativewind": "^4.2.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.2",
+    "react-native-gesture-handler": "~2.30.0",
+    "react-native-reanimated": "4.2.1",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "~4.23.0",
+    "react-native-web": "^0.21.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "@types/react-native": "^0.72.8",
+    "eslint": "^10.1.0",
+    "eslint-config-expo": "^55.0.0",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

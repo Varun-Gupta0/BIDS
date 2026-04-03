@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function isBanned(uid) {
+      return userDoc(uid).bannedUntil != null && userDoc(uid).bannedUntil > request.time.toMillis();
+    }
+
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['username', 'bio']);
+    }
+
+    match /posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && !isBanned(request.auth.uid)
+        && !(userDoc(request.auth.uid).cooldownUntil != null && userDoc(request.auth.uid).cooldownUntil > request.time.toMillis());
+      allow update: if false;
+    }
+
+    match /postReports/{reportId} {
+      allow read: if false;
+      allow create: if isSignedIn()
+        && !isBanned(request.auth.uid)
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.postId is string
+        && request.resource.data.postAuthorId is string;
+      allow delete, update: if false;
+    }
+
+    match /moderationEvents/{id} {
+      allow read, write: if false;
+    }
+
+    match /postLikes/{likeId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid && !isBanned(request.auth.uid);
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid && !isBanned(request.auth.uid);
+      allow update: if false;
+    }
+
+    match /pairDaily/{id} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    match /likerDaily/{id} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    match /userActivity/{id} {
+      allow read: if false;
+      allow write: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read, update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if false;
+    }
+
+    match /dailyStats/{statId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /leaderboardSnapshots/{snapshotId}/entries/{uid} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

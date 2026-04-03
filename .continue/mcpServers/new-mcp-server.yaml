@@ -1,0 +1,6 @@
+mcpServers:
+  - name: filesystem
+    command: npx
+    args:
+      - "@modelcontextprotocol/server-filesystem"
+      - "D:/Projects"
